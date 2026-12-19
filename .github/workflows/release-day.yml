@@ -1,0 +1,15 @@
+# Publishes the prepared (draft) demo release on 30 December, 00:00 US Central (06:00 UTC), founders' day.
+name: release-day
+on:
+  schedule:
+    - cron: "0 6 30 12 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release edit farm-demo-2026-12 --draft=false --latest -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
